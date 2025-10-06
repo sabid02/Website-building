@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }} - Fine Dining Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: {{ styles.fontFamily }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: {{ styles.backgroundColor }};
+            color: {{ styles.textColor }};
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23{{ styles.primaryColor | slice: 1 }}" width="1200" height="600"/><circle cx="200" cy="150" r="100" fill="%23{{ styles.accentColor | slice: 1 }}" opacity="0.3"/><circle cx="800" cy="300" r="150" fill="%23{{ styles.secondaryColor | slice: 1 }}" opacity="0.2"/><circle cx="1000" cy="100" r="80" fill="%23{{ styles.accentColor | slice: 1 }}" opacity="0.4"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: {{ styles.headingSize | plus: 30 }}px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .header .tagline {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: {{ styles.accentColor }};
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .cta-button:hover {
+            background: {{ styles.primaryColor }};
+            transform: translateY(-2px);
+        }
+        
+        .menu-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .menu-section h2 {
+            text-align: center;
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 50px;
+        }
+        
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .menu-category {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-title {
+            font-size: {{ styles.paragraphSize | plus: 8 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            font-weight: 500;
+            color: {{ styles.textColor }};
+        }
+        
+        .item-price {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            font-weight: bold;
+            color: {{ styles.accentColor }};
+        }
+        
+        .about-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            color: white;
+            text-align: center;
+        }
+        
+        .about-section h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            margin-bottom: 30px;
+        }
+        
+        .about-section p {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .chef-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .chef-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .chef-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+        }
+        
+        .chef-info h3 {
+            font-size: {{ styles.headingSize | plus: 10 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 20px;
+        }
+        
+        .chef-info p {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .contact-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: {{ styles.accentColor }};
+        }
+        
+        .contact-title {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+        }
+        
+        .contact-value {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+        }
+        
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer p {
+            font-size: {{ styles.paragraphSize }}px;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: {{ styles.accentColor }};
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: {{ styles.headingSize | plus: 15 }}px;
+            }
+            
+            .chef-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .menu-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>{{ business_name }}</h1>
+            <p class="tagline">{{ tagline }}</p>
+            <a href="#reservations" class="cta-button">{{ cta_text }}</a>
+        </div>
+    </header>
+    
+    <section class="menu-section">
+        <div class="container">
+            <h2>Our Menu</h2>
+            <div class="menu-categories">
+                <div class="menu-category">
+                    <div class="category-title">Appetizers</div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ appetizer1_name }}</span>
+                        <span class="item-price">{{ appetizer1_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ appetizer2_name }}</span>
+                        <span class="item-price">{{ appetizer2_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ appetizer3_name }}</span>
+                        <span class="item-price">{{ appetizer3_price }}</span>
+                    </div>
+                </div>
+                
+                <div class="menu-category">
+                    <div class="category-title">Main Courses</div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ main1_name }}</span>
+                        <span class="item-price">{{ main1_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ main2_name }}</span>
+                        <span class="item-price">{{ main2_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ main3_name }}</span>
+                        <span class="item-price">{{ main3_price }}</span>
+                    </div>
+                </div>
+                
+                <div class="menu-category">
+                    <div class="category-title">Desserts</div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ dessert1_name }}</span>
+                        <span class="item-price">{{ dessert1_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ dessert2_name }}</span>
+                        <span class="item-price">{{ dessert2_price }}</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">{{ dessert3_name }}</span>
+                        <span class="item-price">{{ dessert3_price }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section">
+        <div class="container">
+            <h2>About {{ business_name }}</h2>
+            <p>{{ about_text }}</p>
+        </div>
+    </section>
+    
+    <section class="chef-section">
+        <div class="container">
+            <div class="chef-content">
+                <div class="chef-image">{{ chef_emoji }}</div>
+                <div class="chef-info">
+                    <h3>Meet Our Chef</h3>
+                    <p>{{ chef_description }}</p>
+                    <p>{{ chef_experience }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact-section" id="reservations">
+        <div class="container">
+            <h2 style="text-align: center; font-size: {{ styles.headingSize | plus: 15 }}px; color: {{ styles.primaryColor }}; margin-bottom: 50px;">Contact & Reservations</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-title">Phone</div>
+                    <div class="contact-value">{{ contact_phone }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-title">Email</div>
+                    <div class="contact-value">{{ contact_email }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-title">Address</div>
+                    <div class="contact-value">{{ contact_address }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div class="contact-title">Hours</div>
+                    <div class="contact-value">{{ business_hours }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>{{ footer_text }}</p>
+            <div class="social-links">
+                <a href="{{ social_facebook }}">📘</a>
+                <a href="{{ social_instagram }}">📷</a>
+                <a href="{{ social_twitter }}">🐦</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

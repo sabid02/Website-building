@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event_name }} - {{ business_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: {{ styles.fontFamily }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: {{ styles.backgroundColor }};
+            color: {{ styles.textColor }};
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: {{ styles.paragraphSize }}px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero h1 {
+            font-size: {{ styles.headingSize | plus: 25 }}px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero .tagline {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .detail-item {
+            text-align: center;
+        }
+        
+        .detail-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-size: {{ styles.paragraphSize }}px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: {{ styles.primaryColor }};
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .about-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 30px;
+        }
+        
+        .about-text p {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, {{ styles.accentColor }}, {{ styles.primaryColor }});
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+        }
+        
+        .schedule-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .schedule-section h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 50px;
+        }
+        
+        .schedule-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+        
+        .timeline-time {
+            background: {{ styles.primaryColor }};
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            margin-right: 30px;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        
+        .timeline-title {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .speakers-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .speakers-section h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 50px;
+        }
+        
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .speaker-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .speaker-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .speaker-image {
+            height: 200px;
+            background: linear-gradient(135deg, {{ styles.accentColor }}, {{ styles.primaryColor }});
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+        
+        .speaker-content {
+            padding: 30px;
+        }
+        
+        .speaker-name {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+        }
+        
+        .speaker-title {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            color: {{ styles.accentColor }};
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .speaker-bio {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .pricing-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            color: white;
+            text-align: center;
+        }
+        
+        .pricing-section h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            margin-bottom: 50px;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .pricing-card.featured {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .pricing-title {
+            font-size: {{ styles.paragraphSize | plus: 8 }}px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-price {
+            font-size: {{ styles.headingSize | plus: 10 }}px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: {{ styles.accentColor }};
+        }
+        
+        .contact-title {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+        }
+        
+        .contact-value {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+        }
+        
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer p {
+            font-size: {{ styles.paragraphSize }}px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: {{ styles.headingSize | plus: 15 }}px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timeline-time {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .speakers-grid,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="event-badge">{{ event_type }}</div>
+                <h1>{{ event_name }}</h1>
+                <p class="tagline">{{ event_description }}</p>
+                
+                <div class="event-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value">{{ event_date }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🕒</div>
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value">{{ event_time }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">📍</div>
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">{{ event_location }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">👥</div>
+                        <div class="detail-label">Capacity</div>
+                        <div class="detail-value">{{ event_capacity }}</div>
+                    </div>
+                </div>
+                
+                <a href="#register" class="cta-button">{{ cta_text }}</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About This Event</h2>
+                    <p>{{ about_text }}</p>
+                    <p>{{ event_highlights }}</p>
+                </div>
+                <div class="about-image">{{ event_emoji }}</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="schedule-section">
+        <div class="container">
+            <h2>Event Schedule</h2>
+            <div class="schedule-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">{{ schedule1_time }}</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">{{ schedule1_title }}</div>
+                        <div class="timeline-description">{{ schedule1_description }}</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">{{ schedule2_time }}</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">{{ schedule2_title }}</div>
+                        <div class="timeline-description">{{ schedule2_description }}</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">{{ schedule3_time }}</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">{{ schedule3_title }}</div>
+                        <div class="timeline-description">{{ schedule3_description }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="speakers-section">
+        <div class="container">
+            <h2>Featured Speakers</h2>
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <div class="speaker-image">{{ speaker1_emoji }}</div>
+                    <div class="speaker-content">
+                        <div class="speaker-name">{{ speaker1_name }}</div>
+                        <div class="speaker-title">{{ speaker1_title }}</div>
+                        <div class="speaker-bio">{{ speaker1_bio }}</div>
+                    </div>
+                </div>
+                <div class="speaker-card">
+                    <div class="speaker-image">{{ speaker2_emoji }}</div>
+                    <div class="speaker-content">
+                        <div class="speaker-name">{{ speaker2_name }}</div>
+                        <div class="speaker-title">{{ speaker2_title }}</div>
+                        <div class="speaker-bio">{{ speaker2_bio }}</div>
+                    </div>
+                </div>
+                <div class="speaker-card">
+                    <div class="speaker-image">{{ speaker3_emoji }}</div>
+                    <div class="speaker-content">
+                        <div class="speaker-name">{{ speaker3_name }}</div>
+                        <div class="speaker-title">{{ speaker3_title }}</div>
+                        <div class="speaker-bio">{{ speaker3_bio }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing-section" id="register">
+        <div class="container">
+            <h2>Registration</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-title">{{ ticket1_name }}</div>
+                    <div class="pricing-price">{{ ticket1_price }}</div>
+                    <ul class="pricing-features">
+                        <li>{{ ticket1_feature1 }}</li>
+                        <li>{{ ticket1_feature2 }}</li>
+                        <li>{{ ticket1_feature3 }}</li>
+                    </ul>
+                    <a href="{{ ticket1_link }}" class="cta-button">Register Now</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-title">{{ ticket2_name }}</div>
+                    <div class="pricing-price">{{ ticket2_price }}</div>
+                    <ul class="pricing-features">
+                        <li>{{ ticket2_feature1 }}</li>
+                        <li>{{ ticket2_feature2 }}</li>
+                        <li>{{ ticket2_feature3 }}</li>
+                    </ul>
+                    <a href="{{ ticket2_link }}" class="cta-button">Register Now</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-title">{{ ticket3_name }}</div>
+                    <div class="pricing-price">{{ ticket3_price }}</div>
+                    <ul class="pricing-features">
+                        <li>{{ ticket3_feature1 }}</li>
+                        <li>{{ ticket3_feature2 }}</li>
+                        <li>{{ ticket3_feature3 }}</li>
+                    </ul>
+                    <a href="{{ ticket3_link }}" class="cta-button">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: {{ styles.headingSize | plus: 15 }}px; color: {{ styles.primaryColor }}; margin-bottom: 50px;">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-title">Email</div>
+                    <div class="contact-value">{{ contact_email }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-title">Phone</div>
+                    <div class="contact-value">{{ contact_phone }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-title">Website</div>
+                    <div class="contact-value">{{ website_url }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>{{ footer_text }}</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product_name }} - {{ business_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: {{ styles.fontFamily }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, {{ styles.backgroundColor }} 0%, {{ styles.accentColor }} 100%);
+            color: {{ styles.textColor }};
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+        
+        .logo {
+            font-size: {{ styles.headingSize | plus: 10 }}px; <!-- Fixed -->
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tagline {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px; <!-- Fixed -->
+            color: {{ styles.secondaryColor }};
+            font-style: italic;
+        }
+        
+        .product-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .product-info h1 {
+            font-size: {{ styles.headingSize | plus: 20 }}px; <!-- Fixed -->
+            color: {{ styles.primaryColor }};
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .product-description {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px; <!-- Fixed -->
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .price {
+            font-size: {{ styles.headingSize }}px;
+            font-weight: bold;
+            color: {{ styles.accentColor }};
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: {{ styles.accentColor }};
+        }
+        
+        .feature-title {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px; <!-- Fixed -->
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: {{ styles.primaryColor }};
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: linear-gradient(45deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: {{ styles.primaryColor }};
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: {{ styles.paragraphSize | plus: 4 }}px; <!-- Fixed -->
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-showcase {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">{{ business_name }}</div>
+            <div class="tagline">{{ tagline }}</div>
+        </div>
+        
+        <div class="product-showcase">
+            <div class="product-image">
+                {{ product_emoji }}
+            </div>
+            <div class="product-info">
+                <h1>{{ product_name }}</h1>
+                <div class="product-description">
+                    {{ product_description }}
+                </div>
+                <div class="price">{{ product_price }}</div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <div class="feature-title">{{ feature1_title }}</div>
+                <div class="feature-description">{{ feature1_description }}</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <div class="feature-title">{{ feature2_title }}</div>
+                <div class="feature-description">{{ feature2_description }}</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">{{ feature3_title }}</div>
+                <div class="feature-description">{{ feature3_description }}</div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2>{{ cta_title }}</h2>
+            <p>{{ cta_description }}</p>
+            <a href="{{ cta_link }}" class="cta-button">{{ cta_button_text }}</a>
+        </div>
+        
+        <div class="footer">
+            <p>{{ footer_text }}</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>{{ contact_email }}</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>{{ contact_phone }}</span>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <span>{{ website_url }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

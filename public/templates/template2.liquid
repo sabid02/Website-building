@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }} - Portfolio & Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: {{ styles.fontFamily }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: {{ styles.backgroundColor }};
+            color: {{ styles.textColor }};
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, {{ styles.accentColor }}, {{ styles.primaryColor }});
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: {{ styles.headingSize | plus: 25 }}px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .tagline {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .main-content {
+            padding: 80px 0;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section h2 {
+            font-size: {{ styles.headingSize | plus: 10 }}px;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            border-radius: 2px;
+        }
+        
+        .about-text {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .skill-title {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 15px;
+        }
+        
+        .skill-description {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-image {
+            height: 200px;
+            background: linear-gradient(45deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .project-content {
+            padding: 30px;
+        }
+        
+        .project-title {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 15px;
+        }
+        
+        .project-description {
+            font-size: {{ styles.paragraphSize }}px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .project-link {
+            padding: 8px 20px;
+            background: {{ styles.accentColor }};
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: {{ styles.paragraphSize | minus: 2 }}px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            background: {{ styles.primaryColor }};
+            transform: translateY(-2px);
+        }
+        
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-image {
+            height: 150px;
+            background: linear-gradient(135deg, {{ styles.accentColor }}, {{ styles.primaryColor }});
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-title {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+            color: {{ styles.primaryColor }};
+            margin-bottom: 10px;
+        }
+        
+        .blog-excerpt {
+            font-size: {{ styles.paragraphSize | minus: 1 }}px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .blog-date {
+            font-size: {{ styles.paragraphSize | minus: 2 }}px;
+            color: #999;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, {{ styles.primaryColor }}, {{ styles.accentColor }});
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+        }
+        
+        .contact-section h2::after {
+            background: white;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .contact-item {
+            text-align: center;
+        }
+        
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-title {
+            font-size: {{ styles.paragraphSize | plus: 4 }}px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .contact-value {
+            font-size: {{ styles.paragraphSize }}px;
+            opacity: 0.9;
+        }
+        
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer p {
+            font-size: {{ styles.paragraphSize }}px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: {{ styles.headingSize | plus: 15 }}px;
+            }
+            
+            .skills-grid,
+            .projects-grid,
+            .blog-posts {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-image">{{ profile_emoji }}</div>
+                <h1>{{ business_name }}</h1>
+                <p class="tagline">{{ tagline }}</p>
+                <div class="social-links">
+                    <a href="{{ social_twitter }}">🐦</a>
+                    <a href="{{ social_github }}">💻</a>
+                    <a href="{{ social_linkedin }}">💼</a>
+                    <a href="{{ social_instagram }}">📷</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h2>About Me</h2>
+                <p class="about-text">{{ about_text }}</p>
+            </section>
+            
+            <section class="section">
+                <h2>Skills & Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">{{ skill1_icon }}</div>
+                        <div class="skill-title">{{ skill1_title }}</div>
+                        <div class="skill-description">{{ skill1_description }}</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">{{ skill2_icon }}</div>
+                        <div class="skill-title">{{ skill2_title }}</div>
+                        <div class="skill-description">{{ skill2_description }}</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">{{ skill3_icon }}</div>
+                        <div class="skill-title">{{ skill3_title }}</div>
+                        <div class="skill-description">{{ skill3_description }}</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">{{ project1_icon }}</div>
+                        <div class="project-content">
+                            <div class="project-title">{{ project1_title }}</div>
+                            <div class="project-description">{{ project1_description }}</div>
+                            <div class="project-links">
+                                <a href="{{ project1_demo }}" class="project-link">Live Demo</a>
+                                <a href="{{ project1_github }}" class="project-link">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">{{ project2_icon }}</div>
+                        <div class="project-content">
+                            <div class="project-title">{{ project2_title }}</div>
+                            <div class="project-description">{{ project2_description }}</div>
+                            <div class="project-links">
+                                <a href="{{ project2_demo }}" class="project-link">Live Demo</a>
+                                <a href="{{ project2_github }}" class="project-link">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Latest Blog Posts</h2>
+                <div class="blog-posts">
+                    <div class="blog-card">
+                        <div class="blog-image">{{ blog1_icon }}</div>
+                        <div class="blog-content">
+                            <div class="blog-title">{{ blog1_title }}</div>
+                            <div class="blog-excerpt">{{ blog1_excerpt }}</div>
+                            <div class="blog-date">{{ blog1_date }}</div>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">{{ blog2_icon }}</div>
+                        <div class="blog-content">
+                            <div class="blog-title">{{ blog2_title }}</div>
+                            <div class="blog-excerpt">{{ blog2_excerpt }}</div>
+                            <div class="blog-date">{{ blog2_date }}</div>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-image">{{ blog3_icon }}</div>
+                        <div class="blog-content">
+                            <div class="blog-title">{{ blog3_title }}</div>
+                            <div class="blog-excerpt">{{ blog3_excerpt }}</div>
+                            <div class="blog-date">{{ blog3_date }}</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <section class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>{{ contact_intro }}</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-title">Email</div>
+                    <div class="contact-value">{{ contact_email }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-title">Phone</div>
+                    <div class="contact-value">{{ contact_phone }}</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-title">Location</div>
+                    <div class="contact-value">{{ contact_location }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>{{ footer_text }}</p>
+        </div>
+    </footer>
+</body>
+</html>

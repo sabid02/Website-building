@@ -1,103 +1,187 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import Button from "@/components/Button"; // adjust path if different
+import Link from "next/link";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  const editors = [
+    {
+      title: "Template Editor",
+      description:
+        "Customize pre-built templates with an intuitive drag-and-drop interface",
+      icon: "🎨",
+      path: "/templates",
+      gradient: "from-blue-600 to-indigo-600",
+    },
+    {
+      title: "GrapesJS Editor",
+      description: "Advanced web page builder with extensive component library",
+      icon: "🏗️",
+      path: "/grapesjs",
+      gradient: "from-purple-600 to-pink-600",
+    },
+    {
+      title: "Builder.io Editor",
+      description:
+        "Professional visual development platform for modern websites",
+      icon: "⚡",
+      path: "/builderio",
+      gradient: "from-emerald-600 to-teal-600",
+    },
+    {
+      title: "React Page Editor",
+      description: "Component-based page builder for React applications",
+      icon: "⚛️",
+      path: "/reactpage",
+      gradient: "from-orange-600 to-red-600",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-2000" />
+
+        {/* Grid Pattern */}
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+            backgroundSize: "40px 40px",
+            transform: `translate(${mousePosition.x * -0.01}px, ${
+              mousePosition.y * -0.01
+            }px)`,
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 min-h-screen flex flex-col">
+        {/* Hero Section */}
+        <main className="flex-1 p-10 flex flex-col items-center justify-center px-6 text-center">
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 text-sm">
+              <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+              Now in Beta • Free to Use
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-white via-blue-100 to-purple-100 bg-clip-text text-transparent leading-tight">
+                Build Stunning
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                  Websites
+                </span>
+              </h1>
+              <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Choose from powerful editors to create professional websites
+                without coding. From templates to custom builds, we&apos;ve got
+                you covered.
+              </p>
+            </div>
+
+            {/* Your Button Component */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+              <Button href="/templates">🚀 Start Building Now</Button>
+              <Button href="/demo">▶️ Watch Demo</Button>
+            </div>
+          </div>
+
+          {/* Editor Cards */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mt-20 w-full">
+            {editors.map((editor) => (
+              <Link
+                key={editor.path}
+                href={editor.path}
+                className="group relative"
+              >
+                <div className="relative p-6 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-105 hover:shadow-2xl overflow-hidden">
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br ${editor.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-3xl`}
+                  />
+                  <div className="relative z-10 space-y-4">
+                    <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                      {editor.icon}
+                    </div>
+                    <h3 className="text-xl font-bold text-white group-hover:text-blue-300 transition-colors">
+                      {editor.title}
+                    </h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {editor.description}
+                    </p>
+                    <div className="flex items-center text-blue-400 text-sm font-medium pt-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-0 group-hover:translate-x-2">
+                      <span>Get Started</span>
+                      <svg
+                        className="w-4 h-4 ml-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-20 p-8 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white">50K+</div>
+              <div className="text-gray-400 text-sm">Templates Created</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white">10K+</div>
+              <div className="text-gray-400 text-sm">Happy Users</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white">99%</div>
+              <div className="text-gray-400 text-sm">Uptime</div>
+            </div>
+          </div>
+        </main>
+
+        {/* Footer */}
+        <footer className="py-8 mt-20 px-6 border-t border-white/10">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+            <div className="mb-4 md:mb-0">
+              © {new Date().getFullYear()} Selso. All rights reserved.
+            </div>
+            <div className="flex space-x-6">
+              <Link href="#" className="hover:text-white transition-colors">
+                Privacy
+              </Link>
+              <Link href="#" className="hover:text-white transition-colors">
+                Terms
+              </Link>
+              <Link href="#" className="hover:text-white transition-colors">
+                Support
+              </Link>
+            </div>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

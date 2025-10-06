@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }} - Professional Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: {{ styles.fontFamily }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, {{ styles.backgroundColor }} 0%, {{ styles.accentColor }} 100%);
+            color: {{ styles.textColor }};
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: {{ styles.headingSize | plus: 10 }}px;
+            font-weight: 700;
+            color: {{ styles.primaryColor }};
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: {{ styles.textColor }};
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: {{ styles.accentColor }};
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 100px;
+            background: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.08));
+        }
+
+        .hero h1 {
+            font-size: {{ styles.headingSize | plus: 30 }}px;
+            margin-bottom: 20px;
+            color: {{ styles.primaryColor }};
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .hero p {
+            font-size: {{ styles.paragraphSize | plus: 6 }}px;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 45px;
+            background: {{ styles.accentColor }};
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        /* Services */
+        .services {
+            padding: 90px 20px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            margin-bottom: 60px;
+            color: {{ styles.primaryColor }};
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 45px 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: {{ styles.paragraphSize | plus: 8 }}px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: {{ styles.primaryColor }};
+        }
+
+        .service-description {
+            font-size: {{ styles.paragraphSize }}px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* About */
+        .about {
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: {{ styles.headingSize | plus: 15 }}px;
+            margin-bottom: 30px;
+            color: {{ styles.primaryColor }};
+        }
+
+        .about p {
+            font-size: {{ styles.paragraphSize | plus: 2 }}px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: {{ styles.headingSize | plus: 20 }}px;
+            font-weight: bold;
+            color: {{ styles.accentColor }};
+            display: block;
+        }
+
+        .stat-label {
+            font-size: {{ styles.paragraphSize }}px;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            font-size: {{ styles.paragraphSize }}px;
+            margin-bottom: 20px;
+            opacity: 0.85;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: {{ styles.textColor }};
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: {{ styles.accentColor }};
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: {{ styles.headingSize | plus: 15 }}px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">{{ business_name }}</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>{{ business_name }}</h1>
+            <p>{{ description }}</p>
+            <a href="#contact" class="cta-button">{{ cta_text }}</a>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <div class="service-title">{{ service1_title }}</div>
+                    <div class="service-description">{{ service1_description }}</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <div class="service-title">{{ service2_title }}</div>
+                    <div class="service-description">{{ service2_description }}</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <div class="service-title">{{ service3_title }}</div>
+                    <div class="service-description">{{ service3_description }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>{{ about_text }}</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ stat1_number }}</span>
+                    <span class="stat-label">{{ stat1_label }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ stat2_number }}</span>
+                    <span class="stat-label">{{ stat2_label }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ stat3_number }}</span>
+                    <span class="stat-label">{{ stat3_label }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer" id="contact">
+        <div class="container">
+            <p>{{ footer_text }}</p>
+            <div class="social-links">
+                <a href="{{ social_facebook }}">📘</a>
+                <a href="{{ social_twitter }}">🐦</a>
+                <a href="{{ social_linkedin }}">💼</a>
+                <a href="{{ social_instagram }}">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
