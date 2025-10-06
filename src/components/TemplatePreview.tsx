@@ -4,6 +4,7 @@ import sanitizeHtml from "sanitize-html";
 
 interface TemplatePreviewProps {
   content: string;
+  variables?: any;
 }
 
 const TemplatePreview: React.FC<TemplatePreviewProps> = ({ content }) => {

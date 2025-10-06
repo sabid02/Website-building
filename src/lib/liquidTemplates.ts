@@ -60,6 +60,7 @@ export const loadLiquidTemplates = async (): Promise<Template[]> => {
         },
         // Product template variables
         variables: {
+
           product_name: "Amazing Product",
           product_description:
             "This revolutionary product will change your life with its innovative features and cutting-edge technology.",

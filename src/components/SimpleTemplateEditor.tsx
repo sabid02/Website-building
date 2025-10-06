@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, {useState, useEffect, useMemo, useCallback} from "react";
 import { Liquid } from "liquidjs";
 import { Template } from "../types/template";
 import { loadLiquidTemplates } from "../lib/liquidTemplates";
@@ -39,7 +39,7 @@ const SimpleTemplateEditor: React.FC<SimpleTemplateEditorProps> = ({
 }) => {
   const [template, setTemplate] = useState<Template | null>(null);
   const [rawLiquidTemplate, setRawLiquidTemplate] = useState<string>("");
-  const [formData, setFormData] = useState<any>({});
+  const [formData, setFormData] = useState<Template| null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(
@@ -147,45 +147,46 @@ const SimpleTemplateEditor: React.FC<SimpleTemplateEditorProps> = ({
   }, [rawLiquidTemplate, formData]);
 
   // Handle input changes with immediate state update
-  const handleInputChange = (
-    field: string,
-    value: any,
-    fieldType: "basic" | "style" | "variable" | "image" = "variable"
+  const handleInputChange = useCallback((
+      field: string,
+      value: string | number,
+      fieldType: "basic" | "style" | "variable" | "image"
   ) => {
-    setFormData((prev: any) => {
-      if (fieldType === "basic") {
-        // Update basic fields (business_name, description)
-        const updated = {
-          ...prev,
-          [field]: value,
-        };
-        console.log("Updated basic field:", field, "=", value);
-        return updated;
-      } else if (fieldType === "style") {
-        // Update style fields
-        const updated = {
-          ...prev,
-          styles: {
-            ...prev.styles,
-            [field]: value,
-          },
-        };
-        console.log("Updated style field:", field, "=", value);
-        return updated;
-      } else {
-        // Update variable fields (text content and images)
-        const updated = {
-          ...prev,
-          variables: {
-            ...prev.variables,
-            [field]: value,
-          },
-        };
-        console.log("Updated variable field:", field, "=", value);
-        return updated;
+    setFormData((prev) => {
+      if (!prev) return prev;
+
+      const updated = { ...prev };
+
+      switch (fieldType) {
+        case "basic":
+          if (field === "name" || field === "description" || field === "business_name") {
+            (updated[field] as string) = value.toString();
+          }
+          break;
+        case "style":
+          if (updated.styles) {
+            updated.styles = {
+              ...updated.styles,
+              [field]: value,
+            };
+          }
+          break;
+        case "variable":
+        case "image":
+          if (updated.variables) {
+            updated.variables = {
+              ...updated.variables,
+              [field]: value.toString(),
+            };
+          }
+          break;
+        default:
+          break;
       }
+
+      return updated;
     });
-  };
+  }, []);
 
   const toggleGroup = (groupTitle: string) => {
     setCollapsedGroups((prev) => {
@@ -236,7 +237,9 @@ const SimpleTemplateEditor: React.FC<SimpleTemplateEditorProps> = ({
 
     if (template.styles) {
       Object.keys(template.styles).forEach((key) => {
-        const value = template.styles[key];
+
+
+        // const value = template.styles[key];
 
         if (
           key.includes("Color") ||
@@ -387,6 +390,8 @@ const SimpleTemplateEditor: React.FC<SimpleTemplateEditorProps> = ({
     );
   };
 
+
+
   const renderField = (
     field: FieldConfig,
     fieldType: "basic" | "style" | "variable" | "image" = "variable"
@@ -394,12 +399,14 @@ const SimpleTemplateEditor: React.FC<SimpleTemplateEditorProps> = ({
     let value = "";
 
     if (fieldType === "basic") {
-      value = formData[field.name] ?? "";
+      if (formData) {
+        value = (formData[field.name ] as string) ?? "";
+      }
     } else if (fieldType === "style") {
-      value = formData.styles?.[field.name] ?? "";
+      value = (formData && formData.styles?.[field.name] as string)  ?? "";
     } else {
       // For variables, check both the root level and variables object
-      value = formData.variables?.[field.name] ?? formData[field.name] ?? "";
+      value =  (formData &&  formData.variables?.[field.name] as string) ?? "";
     }
 
     const baseInputClass =

@@ -1,16 +1,18 @@
 export interface Template {
+  [key: string]: number | string | Styles | Variables ;
   id: number;
-  name?: string;
+  name: string;
   business_name: string;
   description: string;
   content: string;
   styles: Styles;
-  owner?: number;
+  owner: number;
   variables: Variables;
 }
 
 // types/template.ts
 export interface Styles {
+  [key: string]: string | number | undefined;
   fontFamily: string;
   backgroundColor: string;
   textColor: string;
@@ -21,6 +23,7 @@ export interface Styles {
   secondaryColor: string;
 }
 export interface Variables {
+  [key: string]: string | number | undefined;
   // --- Product template ---
   product_name?: string;
   product_description?: string;
